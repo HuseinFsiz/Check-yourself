@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبو انفسكم قبل ان تحاسبو</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .scoring-note {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+  
+
+  
+
+        .challenge-description {
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .dedication {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-right: 3px solid #ffd700;
+        }
+
+        .dedication p {
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .blessing {
+            color: #90EE90 !important;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .scoring-rules {
+            color: white;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .rule-yes {
+            border-right: 3px solid #4CAF50;
+        }
+
+        .rule-no {
+            border-right: 3px solid #f44336;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .answer-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .answer-btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .answer-btn::after {
+            content: attr(data-points);
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: hsl(202, 100%, 81%);
+            color: #333;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .answer-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .improvement-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .improvement-title {
+            color: #f44336;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .improvement-subtitle {
+            color: #666;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .improvement-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .improvement-item {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-right: 4px solid #f44336;
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .improvement-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.2);
+        }
+
+        .improvement-item::before {
+            content: "⚠️";
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        .no-improvements {
+            text-align: center;
+            color: #4CAF50;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 30px;
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            border-radius: 15px;
+            border: 2px solid #4CAF50;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>حاسبو انفسكم قبل ان تحاسبو</h1>
+            <p>قيّم نفسك بصدق واحصل على النتيجة</p>
+        </div>
+
+        <!-- Challenge Note -->
+        <div class="scoring-note">
+            <div class="challenge-text">
+                
+                <p class="challenge-description">
+                    أجب على 50 سؤالاً والمجموع 100 - هذا تحدي لك للتخلص من النفس الأمارة بالسوء
+                </p>
+                <div class="dedication">
+                    <p>أهدي هذا العمل البسيط ولكن منافعه كثيرة بثواب المرحوم جدي عيدان</p>
+                    <p class="blessing">ولكم ولنا أجر الثواب إن شاء الله</p>
+                </div>
+            </div>
+            <div class="scoring-rules">
+                <div class="rule-item rule-yes">
+                    <span>✅</span>
+                    <span><strong>نعم:</strong> نقطتان (2)</span>
+                </div>
+                <div class="rule-item rule-no">
+                    <span>❌</span>
+                    <span><strong>لا:</strong> صفر نقطة (0)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">السؤال 1 من 50</div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card" id="questionCard">
+            <div class="question-number" id="questionNumber">السؤال 1</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="answer-buttons">
+                <button class="answer-btn yes-btn" data-points="2" onclick="answerQuestion(true)">
+                    نعم ✓
+                </button>
+                <button class="answer-btn no-btn" data-points="0" onclick="answerQuestion(false)">
+                    لا ✗
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card hidden" id="resultCard">
+            <div class="result-score" id="resultScore">0</div>
+            <div class="result-text">من أصل 100 نقطة</div>
+            <div class="result-message" id="resultMessage"></div>
+            <button class="restart-btn" onclick="restartQuiz()">
+                إعادة الاختبار 🔄
+            </button>
+        </div>
+
+        <!-- Improvement Section -->
+        <div class="improvement-section hidden" id="improvementSection">
+            <div class="improvement-title">
+                🔧 نقاط تحتاج إلى تحسين
+            </div>
+            <div class="improvement-subtitle">
+                هذه هي المجالات التي أجبت عليها بـ"لا" والتي يمكنك العمل على تطويرها وإصلاحها
+            </div>
+            <ul class="improvement-list" id="improvementList">
+                <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "هل افرغت ما في ذمتك من الصلوات الواجبة؟",
+            "هل أنت حريص على الاستيقاظ لصلاة الفجر؟",
+            "هل تحاول السيطرة على حضور القلب في الصلاة؟",
+            "هل تحرص على أداء الصلاة في أول وقتها؟",
+            "هل تحرص عل الأمر بالصلاة لمن حولك من الأهل والأولاد؟",
+            "?هل انت متاكد من صحة قراءة الحمد والسورة في الصلاة",
+            "?هل تواظب عل التعقيبات وخصوصا تسبيحه الزهراء",
+            "?هل انت ملتزم بتقليد المرجع الاعلم الحق",
+            "هل افرغت ما في ذمتك من الصوم الواجب؟",
+            "?هل انت متاكد من صحة وضوئك وغسلك",
+            "هل تلتزم بغسل الجمعة لتكون كفارة لك من الجمعة الي الجمعة؟",
+            "هل اوفيت بما عليك من يمين او عهداو نذر او رد مظالم او مجهول مالك؟",
+            "هل تقوم بواجب الامر بالمعروف والنهي عن المنكر قدر المستطاع؟",
+            "هل تعيش حالة من البراء من اعداء..عقدة وسلوكا؟",
+            "?هل تتلو القران بشكل مستمر",
+            "هل انت ملتزم بسنة خمسية مع التزام بما عليك؟",
+            "هل تذكر موتاك وذي الحقوق عليك بالخيرات والصدقات؟",
+            "هل تحاول ان تودي صلاة الليل وان تلتزم بادائها؟",
+            "هل تفكر بصدقة الجارية لما بعد وفاتك؟",
+            "هل اوصيت بما عليك من الحقوق وكذلك الوصية بثلث اموالك في سبيل اللة..؟",
+            "هل تلتزم بترك الغيبة قوالا واستماعا؟",
+            "هل تراعي الضوابط الشرعية في التعامل مع الجنس الآخر؟",
+            "هل تجتنب الغناء والموسيقى المحرمة بكل أشكالها؟",
+            "هل تتجنب الكذب في الجد او الهزل؟",
+            "هل تجتنب النظر إلى الصور المثيرة للشهوة أو النظر المحرم إلى النساء؟",
+            "هل أبعدت عن منزلك كل أدوات ممارسة المنكر كالدومنة وغيرها؟",
+            "هل تحاول تجتنب الحسد والحقد والتكبر؟",
+            "هل تمتنع من الاسراف في المأكل والمشرب والملبس؟",
+            "هل تراعي حلية الماكل وخاصة مصادر اللحوم؟",
+            "هل تجتنب الخواطر الخبيثة كالتفكير بالحرام؟",
+            "هل ارضيت والدك عنك؟",
+            "هل تتجنب معاشرة اصدقاء السوء؟",
+            "هل تعيش حالة الاهتمام بالمسلمين وقضاء حوائجهم؟",
+            "هل رضيت كل من اذيته بقول او فعل؟",
+            "هل تعلم احكام احكام البلوغ ليتم مراعتها لك ولاولادك ومن حولك؟",
+            "?هل تراعي صلة الرحم بشكل مقبول",
+            "هل جيرانك راضون عنك؟",
+            "هل تعطي عملك الدراسي أو عملك عند احد أو عملك التجاري حقه؟",
+            "هل أنت منتظم في أسلوب حياة وتجتنب حالة الفوضى بشكل عام؟",
+            "هل تجتنب النوم الزائد عن حاجة البدن؟",
+            "هل تتجنب الظهور بمظهر اعداء الدين والمذهب؟",
+            "هل لديك حد أدنى من مراجعة كتب الفقه والتفسير؟",
+            "هل تجتنب التداخل في ما لا يعنيك؟",
+            "هل قرأت ولو شيئاً قليل عن حياة المعصومين؟",
+            "هل لديك مكتبة إسلامية معاصرة في منزلك؟",
+            "هل تلتزم بالتوبة خاصة بعد ارتكاب الذنوب؟",
+            "هل تدعو للفرج صاحب الأمر (عج) ولو في اليوم مرة؟",
+            "هل تعطي لمواسم العبادة حقها كليلة القدر وليلة الجمعة؟",
+            "هل تحس بنمو روحي الي الاحسن من خلال التفاعل في الدعاء والمناجاة؟",
+            "?هل تسيطر عل نفسك عند المعصية",
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let improvementAreas = []; // لحفظ الأسئلة التي أجاب عليها بـ"لا"
+
+        function initializeParticles() {
+            const container = document.querySelector('.floating-particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function displayQuestion() {
+            const questionText = document.getElementById('questionText');
+            const questionNumber = document.getElementById('questionNumber');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+
+            questionText.textContent = questions[currentQuestion];
+            questionNumber.textContent = `السؤال ${currentQuestion + 1}`;
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+        }
+
+        function answerQuestion(answer) {
+            if (answer) {
+                score += 2;
+            } else {
+                // إضافة السؤال إلى قائمة النقاط التي تحتاج تحسين
+                improvementAreas.push({
+                    number: currentQuestion + 1,
+                    question: questions[currentQuestion]
+                });
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                // Add animation for next question
+                const questionCard = document.getElementById('questionCard');
+                questionCard.style.animation = 'none';
+                questionCard.offsetHeight; // Trigger reflow
+                questionCard.style.animation = 'slideIn 0.5s ease forwards';
+                
+                setTimeout(() => {
+                    displayQuestion();
+                }, 100);
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('questionCard').classList.add('hidden');
+            document.getElementById('resultCard').classList.remove('hidden');
+            
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = '100%';
+            document.getElementById('progressText').textContent = 'اكتمل الاختبار!';
+            
+            const resultScore = document.getElementById('resultScore');
+            const resultMessage = document.getElementById('resultMessage');
+            
+            resultScore.textContent = score;
+            
+            let message = '';
+            if (score >= 90) {
+                message = '🎉 ممتاز! لديك التزام قوي جداً بالقيم والممارسات الدينية. استمر على هذا الطريق المبارك.';
+            } else if (score >= 70) {
+                message = ' جيد جداً! لديك التزام جيد، وهناك مجال للتحسن في بعض الجوانب.';
+            } else if (score >= 50) {
+                message = ' جيد! تحتاج إلى تطوير بعض الجوانب الروحية والعملية في حياتك.';
+            } else if (score >= 30) {
+                message = ' يحتاج إلى تحسن! هناك حاجة لمراجعة كثير من الممارسات والالتزامات.';
+            } else {
+                message = '💪 ابدأ من جديد! هذا وقت مناسب لإعادة ترتيب أولوياتك الدينية والروحية.';
+            }
+            
+            resultMessage.textContent = message;
+            
+            // عرض نقاط التحسين
+            showImprovementAreas();
+        }
+
+        function showImprovementAreas() {
+            const improvementSection = document.getElementById('improvementSection');
+            const improvementList = document.getElementById('improvementList');
+            
+            if (improvementAreas.length > 0) {
+                improvementSection.classList.remove('hidden');
+                improvementList.innerHTML = '';
+                
+                improvementAreas.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'improvement-item';
+                    li.innerHTML = `<strong>السؤال ${item.number}:</strong> ${item.question}`;
+                    improvementList.appendChild(li);
+                });
+            } else {
+                improvementSection.classList.remove('hidden');
+                improvementList.innerHTML = '<div class="no-improvements">🎊 مبروك! لقد أجبت بنعم على جميع الأسئلة، لا توجد نقاط تحتاج إلى تحسين!</div>';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            improvementAreas = []; // إعادة تعيين قائمة التحسين
+            document.getElementById('questionCard').classList.remove('hidden');
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('improvementSection').classList.add('hidden');
+            displayQuestion();
+        }
+
+        // Initialize the app
+        window.onload = function() {
+            initializeParticles();
+            displayQuestion();
+        };
+    </script>
+</body>
+</html>
